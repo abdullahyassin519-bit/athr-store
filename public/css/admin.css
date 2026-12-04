@@ -1,0 +1,55 @@
+body.adm{background:#F1EEE7;padding:0}
+.adm-shell{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+.adm-side{background:var(--ink);color:var(--bone);padding:20px 14px;position:sticky;top:0;height:100vh;overflow:auto}
+.adm-side .brand{display:flex;align-items:center;gap:10px;padding:4px 8px 20px;font-weight:600;letter-spacing:.2em}
+.adm-side a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:6px;color:rgba(239,234,224,.75);font-size:14px}
+.adm-side a:hover{background:rgba(255,255,255,.06);color:#fff}
+.adm-side a.on{background:rgba(255,255,255,.1);color:#fff}
+.adm-side .grp{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(239,234,224,.4);margin:18px 10px 6px}
+.adm-side .cnt{margin-inline-start:auto;background:var(--clay);color:#fff;border-radius:9px;font-size:11px;padding:0 7px}
+.adm-main{padding:26px clamp(14px,3vw,36px) 80px;min-width:0}
+.adm-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px;flex-wrap:wrap}
+.adm-top h1{margin:0;font-size:26px;font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.kpi{background:#fff;border-radius:10px;padding:18px;border:1px solid var(--line)}
+.kpi span{font-size:12px;color:var(--muted)}
+.kpi b{display:block;font-size:26px;font-weight:600;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.kpi small{font-size:12px}
+.up{color:#2d7a3e}.down{color:var(--clay)}
+.cards2{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin-bottom:12px}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:12px}
+.panel{background:#fff;border-radius:10px;border:1px solid var(--line);padding:18px;min-width:0}
+.panel h3{margin:0 0 14px;font-size:14px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.t{width:100%;border-collapse:collapse;font-size:13px}
+.t th{font-weight:500;color:var(--muted);text-align:start;padding:9px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.t td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.t tr:hover td{background:#faf8f4}
+.t .th{width:44px;height:54px;background:var(--bone);border-radius:4px;overflow:hidden}
+.t .th svg,.t .th img{width:100%;height:100%;object-fit:cover}
+.tbl-wrap{overflow-x:auto}
+.funnel div{display:grid;grid-template-columns:110px 1fr 70px;gap:10px;align-items:center;margin:8px 0;font-size:13px}
+.funnel .b{height:22px;background:var(--bone);border-radius:4px;overflow:hidden}
+.funnel .b i{display:block;height:100%;background:var(--ink)}
+.chart svg{width:100%;height:220px;display:block}
+.adm input,.adm select,.adm textarea{border:1px solid var(--line-2);border-radius:6px;background:#fff;height:38px;padding:0 10px;font-size:14px;width:100%}
+.adm textarea{height:auto;padding:8px 10px;min-height:80px}
+.adm label.f{display:grid;gap:4px;font-size:12px;color:var(--muted)}
+.adm .fgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.adm .fgrid .full{grid-column:1/-1}
+.adm .btn{height:38px;padding:0 16px;font-size:13px;border-radius:6px}
+.adm .btn.danger{background:var(--clay);border-color:var(--clay)}
+.adm .chk{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--ink)}
+.adm .chk input{width:16px;height:16px}
+.vtable input{height:32px;font-size:13px}
+.vtable td{padding:4px}
+.imgs{display:flex;gap:8px;flex-wrap:wrap}
+.imgs div{width:90px;height:112px;position:relative;border-radius:6px;overflow:hidden;background:var(--bone)}
+.imgs img{width:100%;height:100%;object-fit:cover}
+.imgs button{position:absolute;top:4px;inset-inline-end:4px;background:#fff;border-radius:50%;width:22px;height:22px;font-size:12px}
+.pillx{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;background:var(--bone)}
+.pillx.ok{background:#dfeadd;color:#24532c}.pillx.no{background:#f3e0d9;color:#8a3014}
+.login{max-width:380px;margin:12vh auto;background:#fff;padding:32px;border-radius:12px;border:1px solid var(--line)}
+.search-in-adm{max-width:280px}
+.adm .modal-panel{width:min(900px,100%)}
+.stockin{width:70px!important;height:32px!important}
+@media (max-width:1000px){.adm-shell{grid-template-columns:1fr}.adm-side{position:relative;height:auto;display:flex;flex-wrap:wrap;gap:4px}.adm-side .grp{display:none}.adm-side .brand{width:100%}.kpis{grid-template-columns:1fr 1fr}.cards2,.cards3{grid-template-columns:1fr}.adm .fgrid{grid-template-columns:1fr}}

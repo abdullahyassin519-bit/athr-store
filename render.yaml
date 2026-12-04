@@ -1,0 +1,36 @@
+# One-click Render Blueprint: web service + Postgres, wired together.
+databases:
+  - name: athr-db
+    plan: basic_256mb
+    region: frankfurt
+    databaseName: athr
+services:
+  - type: web
+    name: athr-store
+    runtime: node
+    region: frankfurt
+    plan: starter
+    buildCommand: npm ci --omit=dev
+    startCommand: node server.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase: { name: athr-db, property: connectionString }
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: CRON_SECRET
+        generateValue: true
+      # Fill these when you have the accounts — the matching features switch on automatically:
+      - { key: MOYASAR_PUBLISHABLE_KEY, sync: false }
+      - { key: MOYASAR_SECRET_KEY, sync: false }
+      - { key: MOYASAR_WEBHOOK_SECRET, sync: false }
+      - { key: TAP_SECRET_KEY, sync: false }
+      - { key: RESEND_API_KEY, sync: false }
+      - { key: EMAIL_FROM, sync: false }
+      - { key: GA4_ID, sync: false }
+      - { key: META_PIXEL_ID, sync: false }
+      - { key: PUBLIC_URL, sync: false }
