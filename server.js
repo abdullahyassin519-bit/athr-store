@@ -766,7 +766,12 @@ async function housekeeping() {
 async function ensureAdmin() {
   const email = (process.env.ADMIN_EMAIL || 'admin@athr.local').toLowerCase();
   const existing = await db.one('SELECT id FROM users WHERE email=$1', [email]);
-  if (existing) { await db.q("UPDATE users SET role='admin' WHERE id=$1", [existing.id]); return; }
+  if (existing) {
+    await db.q("UPDATE users SET role='admin' WHERE id=$1", [existing.id]);
+    // ADMIN_PASSWORD in the environment is the source of truth: changing it on Render resets the admin password.
+    if (process.env.ADMIN_PASSWORD) await db.q('UPDATE users SET password_hash=$1 WHERE id=$2', [await bcrypt.hash(process.env.ADMIN_PASSWORD, 11), existing.id]);
+    return;
+  }
   const pw = process.env.ADMIN_PASSWORD || token(12);
   const u = await db.one("INSERT INTO users(email,password_hash,name,role) VALUES($1,$2,'Admin','admin') RETURNING id", [email, await bcrypt.hash(pw, 11)]);
   await ensureReferral(u.id);
